@@ -1,0 +1,34 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(brew install *)",
+      "Bash(python3 -c \"import pymupdf; print\\('pymupdf', pymupdf.__version__\\)\")",
+      "Bash(python3 -c \"import fitz; print\\('fitz ok'\\)\")",
+      "Bash(pip3 install *)",
+      "Bash(python3 -c \"import fitz; print\\('fitz ok', fitz.__doc__[:40]\\)\")",
+      "Bash(python3 -c ' *)",
+      "Read(//Users/bekzanbolat/.claude/skills/ui-ux-pro-max/**)",
+      "Bash(python3 scripts/search.py \"STEM robotics AI championship event futuristic dark purple neon\" --design-system -p \"Almaty Tech Cup XII\" -f markdown)",
+      "Bash(cat)",
+      "Bash(bash /tmp/proc_assets.sh)",
+      "Bash(npm install *)",
+      "Bash(npm run *)",
+      "mcp__Claude_Preview__preview_start",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" http://localhost:3000/)",
+      "Read(//private/tmp/**)",
+      "Bash(sips -g pixelWidth -g pixelHeight almatyTechCup.png)",
+      "Bash(echo \"almatyTechCup.png: $\\(sips -g pixelWidth -g pixelHeight almatyTechCup.png)",
+      "Bash(python3 -)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\\\\n\" http://localhost:3000/)",
+      "Bash(curl -s http://localhost:3000/)",
+      "Bash(grep -ioE \"\\(Error:[^<]{0,160}|Cannot[^<]{0,120}|is not defined[^<]{0,80}\\)\")",
+      "Bash(lsof -ti:3000)",
+      "Bash(xargs kill -9)",
+      "Bash(pkill -f \"next dev\")",
+      "Bash(pkill -f \"next-server\")",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\\\\n\" \"http://localhost:3000/_next/image?url=%2Flogos%2Fsupporters%2Fastana-hub.png&w=384&q=75\")",
+      "Bash(npx tsc *)",
+      "Bash(echo \"=== TYPECHECK EXIT: $? ===\")"
+    ]
+  }
+}

@@ -1,0 +1,138 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    /* Offset anchored sections so the sticky header doesn't cover headings. */
+    scroll-padding-top: 88px;
+  }
+
+  body {
+    @apply bg-ink text-white/90 font-sans antialiased;
+    background-color: #07040f;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* Respect users who prefer reduced motion. */
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+    }
+  }
+
+  ::selection {
+    background: rgba(124, 255, 138, 0.3);
+    color: #fff;
+  }
+
+  /* Custom focus ring for keyboard users. */
+  :focus-visible {
+    outline: 2px solid #7cff8a;
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+}
+
+@layer components {
+  /* Frosted-glass surface used across cards and the header. */
+  .glass {
+    @apply border border-white/10 bg-white/[0.04] backdrop-blur-xl;
+  }
+
+  .glass-strong {
+    @apply border border-white/15 bg-white/[0.07] backdrop-blur-2xl;
+  }
+
+  /* Neon-green gradient text used for accents. */
+  .text-gradient-neon {
+    @apply bg-gradient-to-r from-neon via-neon-soft to-neon bg-clip-text text-transparent;
+  }
+
+  .text-gradient-violet {
+    background: linear-gradient(100deg, #fff 0%, #c9a6ff 55%, #8a3fe0 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  /* Section vertical rhythm. */
+  .section {
+    @apply py-20 sm:py-28;
+  }
+
+  .container-site {
+    @apply mx-auto w-full max-w-site px-5 sm:px-8;
+  }
+
+  /* Uppercase condensed display heading helper. */
+  .heading {
+    @apply font-display font-bold uppercase leading-[0.95] tracking-tight;
+  }
+}
+
+@layer utilities {
+  /* Subtle technical grid background pattern. */
+  .bg-grid {
+    background-image:
+      linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+    background-size: 56px 56px;
+  }
+
+  .bg-grid-sm {
+    background-image:
+      linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+    background-size: 28px 28px;
+  }
+
+  /* Radial mask that fades the grid towards the edges. */
+  .mask-fade {
+    -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 40%, #000 30%, transparent 100%);
+    mask-image: radial-gradient(ellipse 80% 70% at 50% 40%, #000 30%, transparent 100%);
+  }
+
+  .shimmer-text {
+    background: linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.6) 0%,
+      #fff 20%,
+      #7cff8a 40%,
+      #fff 60%,
+      rgba(255, 255, 255, 0.6) 100%
+    );
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+}
+
+/* Thin custom scrollbar to match the dark theme. */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #0d0620;
+}
+::-webkit-scrollbar-thumb {
+  background: #3a1a78;
+  border-radius: 8px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #6f2dbd;
+}
